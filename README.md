@@ -1,7 +1,7 @@
 ## Introduction
 
 
-<b>Discipline | <b>Fill your discipline name here
+<b>Discipline | <b>Applied Physics (Nonlinear Dynamics)
 :--|:--|
 <b> Lab |Virtual lab  <b> 
 <b> Experiment| Simulation of a Nonlinear Oscillator    <b> 
