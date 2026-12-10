@@ -20,6 +20,6 @@ The Duffing oscillator, named after German engineer Georg Duffing (1918), is a f
 
 SrNo | Name | Faculty or Student | Department| Institute | Email id
 :--|:--|:--|:--|:--|:--|
-1 | . | . | rec banda. | . | .
+1 | . | . | . | . | .
 2 | . | . | . | . | .
 
