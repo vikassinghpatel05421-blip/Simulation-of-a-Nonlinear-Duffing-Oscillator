@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulation of Non-Linear Duffing Oscillator | Virtual Labs</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- MathJax Configuration & Script -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="vlabs-header fixed-top">
+    <div class="header-inner d-flex align-items-center justify-content-between px-3 px-md-4">
+      <div class="d-flex align-items-center gap-3">
+        <button id="sidebarToggle" class="btn btn-hamburger" type="button" aria-label="Toggle Navigation Sidebar" aria-expanded="true">
+          <i class="bi bi-list"></i>
+        </button>
+        <a href="#aim" class="brand-link d-flex align-items-center gap-2 text-decoration-none" data-nav="aim">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="8" fill="#1B4F72"/>
+              <path d="M6 20C10 8 15 8 20 20C25 32 30 32 34 20" stroke="#F26522" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="20" cy="20" r="3.5" fill="#FFFFFF"/>
+              <path d="M8 28C13 18 27 22 32 12" stroke="#5DADE2" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 3"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-portal">VIRTUAL LABS</span>
+            <span class="brand-title d-none d-sm-block">Simulation of Non-Linear Duffing Oscillator</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge lab-dept-badge d-none d-md-inline-flex align-items-center gap-1">
+          <i class="bi bi-activity"></i> Non-Linear Dynamics Lab
+        </span>
+        <button type="button" class="btn btn-sm btn-quick-sim" data-nav="simulation">
+          <i class="bi bi-play-circle me-1"></i> Launch Simulation
+        </button>
+      </div>
+    </div>
+    <!-- Thin Orange Horizontal Separator -->
+    <div class="header-orange-separator"></div>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <!-- Layout Container -->
+  <div class="vlabs-layout">
+    <!-- Fixed Left Sidebar Navigation -->
+    <aside id="sidebar" class="vlabs-sidebar" aria-label="Experiment Sections">
+      <div class="sidebar-header-label">
+        <span>Experiment Menu</span>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="nav flex-column" id="sidebarMenu">
+          <li class="nav-item">
+            <button type="button" class="sidebar-link active" data-section="aim">
+              <i class="bi bi-bullseye"></i>
+              <span>Aim</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="sidebar-link" data-section="theory">
+              <i class="bi bi-book"></i>
+              <span>Theory</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="sidebar-link" data-section="pretest">
+              <i class="bi bi-ui-checks"></i>
+              <span>Pretest</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="sidebar-link" data-section="procedure">
+              <i class="bi bi-list-ol"></i>
+              <span>Procedure</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="sidebar-link" data-section="simulation">
+              <i class="bi bi-cpu"></i>
+              <span>Simulation</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="sidebar-link" data-section="posttest">
+              <i class="bi bi-patch-check"></i>
+              <span>Posttest</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="sidebar-link" data-section="references">
+              <i class="bi bi-journal-bookmark"></i>
+              <span>References</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="sidebar-link" data-section="feedback">
+              <i class="bi bi-chat-square-text"></i>
+              <span>Feedback</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer-info">
+        <small class="text-muted d-block">Solver: 4th-Order Runge-Kutta (RK4)</small>
+        <small class="text-muted d-block">3D Engine: Three.js WebGL</small>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="mainContent" class="vlabs-main">
+      <!-- Breadcrumb Navigation -->
+      <nav class="vlabs-breadcrumb" aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="#aim" data-nav="aim">Physical Sciences</a></li>
+          <li class="breadcrumb-item"><a href="#theory" data-nav="theory">Non-Linear Dynamics</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Experiments</li>
+        </ol>
+        <span class="current-section-pill" id="currentSectionPill">Aim</span>
+      </nav>
+
+      <!-- Project Heading -->
+      <div class="project-header-block">
+        <h1 class="project-heading">Simulation of Non-Linear Duffing Oscillator</h1>
+        <p class="project-subheading mb-0">
+          An Easy Interactive Virtual Lab to Learn Non-Linear Springs, Resonance, and Chaotic Motion
+        </p>
+      </div>
+
+      <!-- ==================== 1. AIM SECTION ==================== -->
+      <section id="section-aim" class="lab-section active">
+        <h2 class="section-heading"><i class="bi bi-bullseye me-2"></i>Aim</h2>
+
+        <div class="aim-statement-box">
+          <div class="aim-icon"><i class="bi bi-flag-fill"></i></div>
+          <div>
+            <h3 class="h6 text-uppercase fw-bold text-primary mb-2">Experiment Goal</h3>
+            <p class="aim-lead mb-0">
+              To study and simulate how a non-linear Duffing oscillator moves when we change friction (damping), spring stiffness, and an external pushing force.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-2">
+          <div class="col-md-6">
+            <div class="academic-card h-100">
+              <h3 class="card-heading">What You Will Learn</h3>
+              <ul class="academic-list mb-0">
+                <li>How an extra cubic spring force ($\beta x^3$) changes simple back-and-forth motion.</li>
+                <li>The difference between <strong>hardening</strong> ($\beta &gt; 0$), <strong>softening</strong> ($\beta &lt; 0$), and <strong>double-well</strong> ($k &lt; 0, \beta &gt; 0$) springs.</li>
+                <li>How to read position, speed, phase-space, potential energy, and resonance graphs.</li>
+                <li>How smooth repeating motion can turn into unpredictable <strong>chaos</strong>.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="academic-card h-100">
+              <h3 class="card-heading">Virtual Lab Tools</h3>
+              <ul class="academic-list mb-0">
+                <li><strong>Equation Solver:</strong> Fourth-order Runge-Kutta (RK4) method that calculates motion step by step.</li>
+                <li><strong>3D Model:</strong> A live 3D spring, mass, damper, and pushing-force animation built with Three.js.</li>
+                <li><strong>5 Live Graphs:</strong> Position vs. Time, Speed vs. Time, Phase Portrait, Potential Energy, and Frequency Response.</li>
+                <li><strong>Self-Test Quizzes:</strong> Easy Pretest and Posttest questions with instant answers.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2 flex-wrap">
+          <button type="button" class="btn btn-primary-lab" data-nav="theory">
+            Proceed to Theory <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+          <button type="button" class="btn btn-outline-primary" data-nav="simulation">
+            Jump to Simulation <i class="bi bi-cpu ms-1"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 2. THEORY SECTION ==================== -->
+      <section id="section-theory" class="lab-section">
+        <h2 class="section-heading"><i class="bi bi-book me-2"></i>Theory</h2>
+
+        <div class="theory-block">
+          <h3 class="theory-subheading">1. What is the Duffing Oscillator?</h3>
+          <p>
+            The <strong>Duffing oscillator</strong>, named after German engineer Georg Duffing (1918), is a famous model for studying springs and vibrations. In a simple ideal spring, the pulling force grows evenly as you stretch it. However, in real objects, stretching or bending them a lot makes the spring either harder or softer than normal. The Duffing equation adds a simple cubic term ($\beta x^3$) along with friction (damping) and an outside periodic push to show this real-world behavior.
+          </p>
+        </div>
+
+        <div class="theory-block">
+          <h3 class="theory-subheading">2. Linear vs. Non-Linear Oscillations</h3>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="academic-card h-100">
+                <h4 class="h5 fw-bold text-primary">Linear Spring ($\beta = 0$)</h4>
+                <ul class="academic-list mb-0">
+                  <li>Obeys superposition: two simple motions can be added together directly.</li>
+                  <li>Its natural frequency $\omega_0 = \sqrt{k/m}$ stays the same for small and large swings.</li>
+                  <li>Has a clean, single, symmetric resonance peak.</li>
+                  <li>When pushed periodically, it settles into a steady wave at the same pushing frequency $\omega$.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="academic-card h-100">
+                <h4 class="h5 fw-bold text-primary">Non-Linear Spring ($\beta \neq 0$)</h4>
+                <ul class="academic-list mb-0">
+                  <li>Superposition does not work; a tiny change in settings can completely change the motion.</li>
+                  <li>The speed of oscillation changes with how far the mass swings (amplitude).</li>
+                  <li>The resonance peak bends sideways, which can cause sudden <strong>jumps</strong> in motion.</li>
+                  <li>Can produce multi-loop patterns, multiple stable states, and unpredictable <strong>chaos</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="theory-block">
+          <h3 class="theory-subheading">3. Mathematical Equation</h3>
+          <p>
+            The motion of a mass $m$ moving along position $x(t)$ with friction and an outside periodic push is given by the Duffing equation:
+          </p>
+          <div class="equation-box">
+            $$m\frac{d^2x}{dt^2} + c\frac{dx}{dt} + kx + \beta x^3 = F\cos(\omega t)$$
+          </div>
+          <p>
+            To solve this on a computer using the Runge-Kutta (RK4) method, we split it into two easy first-order equations using velocity $v = \frac{dx}{dt}$:
+          </p>
+          <div class="equation-box">
+            $$\frac{dx}{dt} = v, \qquad \frac{dv}{dt} = \frac{1}{m}\Big(F\cos(\omega t) - cv - kx - \beta x^3\Big)$$
+          </div>
+
+          <div class="table-responsive mt-3">
+            <table class="table table-bordered academic-table align-middle">
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Name</th>
+                  <th>What It Means (Simple Meaning)</th>
+                  <th>Unit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>$x(t)$</td>
+                  <td>Displacement</td>
+                  <td>Position of the mass from the center rest point ($x = 0$).</td>
+                  <td>$\text{m}$</td>
+                </tr>
+                <tr>
+                  <td>$m$</td>
+                  <td>Mass</td>
+                  <td>How heavy the moving block is.</td>
+                  <td>$\text{kg}$</td>
+                </tr>
+                <tr>
+                  <td>$c$</td>
+                  <td>Damping Coefficient</td>
+                  <td>Friction that slows the block down based on its speed $v$.</td>
+                  <td>$\text{N}\cdot\text{s/m}$</td>
+                </tr>
+                <tr>
+                  <td>$k$</td>
+                  <td>Linear Stiffness</td>
+                  <td>Basic spring stiffness near the center. If $k &lt; 0$ and $\beta &gt; 0$, two separate rest wells form.</td>
+                  <td>$\text{N/m}$</td>
+                </tr>
+                <tr>
+                  <td>$\beta$</td>
+                  <td>Non-Linear Stiffness</td>
+                  <td>Strength of the extra cubic force $\beta x^3$. Positive ($\beta &gt; 0$) makes the spring stiffer; negative ($\beta &lt; 0$) makes it softer.</td>
+                  <td>$\text{N/m}^3$</td>
+                </tr>
+                <tr>
+                  <td>$F$</td>
+                  <td>External Force Amplitude</td>
+                  <td>How strong the outside periodic push is.</td>
+                  <td>$\text{N}$</td>
+                </tr>
+                <tr>
+                  <td>$\omega$</td>
+                  <td>Driving Frequency</td>
+                  <td>How fast the outside push repeats back and forth.</td>
+                  <td>$\text{rad/s}$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="theory-block">
+          <h3 class="theory-subheading">4. Potential Energy &amp; Real-Life Examples</h3>
+          <p>
+            The spring force $-(kx + \beta x^3)$ stores potential energy given by:
+          </p>
+          <div class="equation-box">
+            $$V(x) = \int_0^x (kx + \beta x^3)\,dx = \frac{1}{2}kx^2 + \frac{1}{4}\beta x^4$$
+          </div>
+          <p>
+            You can see the Duffing oscillator in many everyday and engineering systems:
+          </p>
+          <ul class="academic-list">
+            <li><strong>Bent Metal Strips:</strong> A thin metal strip held between two magnets has two stable bent sides ($k &lt; 0, \beta &gt; 0$) and snaps back and forth when shaken.</li>
+            <li><strong>Tiny Phone Sensors (MEMS):</strong> Microscopic vibrating sensors in phones and electronics act like hardening springs ($\beta &gt; 0$) when pushed hard.</li>
+            <li><strong>Electric Circuits:</strong> Circuits with iron-core coils behave just like the Duffing equation at high currents.</li>
+            <li><strong>Ship Rolling in Waves:</strong> A ship tilting strongly from side to side in ocean waves acts like a softening spring ($\beta &lt; 0$).</li>
+          </ul>
+        </div>
+
+        <div class="theory-block">
+          <h3 class="theory-subheading">5. Effect of Friction (Damping)</h3>
+          <p>
+            The damping term $c \frac{dx}{dt}$ acts like air resistance or friction and slowly removes energy from the moving mass ($P_{\text{loss}} = c v^2$). When there is no outside push ($F = 0$), friction makes the swings smaller and smaller until the mass stops. Low damping gives big swings and clear non-linear effects, while high damping stops the motion quickly and prevents chaos.
+          </p>
+        </div>
+
+        <div class="theory-block">
+          <h3 class="theory-subheading">6. Outside Push &amp; Resonance</h3>
+          <p>
+            The pushing force $F\cos(\omega t)$ keeps adding energy to the mass. When the pushing speed $\omega$ is close to the spring's natural rhythm, the mass swings very widely (this is called <strong>resonance</strong>). In a non-linear spring, this resonance peak leans to the right (hardening) or to the left (softening). Because the peak leans over, changing $\omega$ smoothly can cause the swing size to suddenly jump up or down—called the <strong>jump phenomenon</strong>.
+          </p>
+        </div>
+
+        <div class="theory-block">
+          <h3 class="theory-subheading">7. Hardening, Softening, and Double-Well Springs</h3>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="academic-card h-100">
+                <h4 class="h5 fw-bold text-primary">Hardening Spring ($\beta &gt; 0, k &gt; 0$)</h4>
+                <p class="small mb-0">
+                  The spring gets stiffer the further you stretch it. Bigger swings vibrate faster, so the resonance peak leans to the <strong>right</strong>.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="academic-card h-100">
+                <h4 class="h5 fw-bold text-primary">Softening Spring ($\beta &lt; 0, k &gt; 0$)</h4>
+                <p class="small mb-0">
+                  The spring gets weaker at large stretches. Bigger swings vibrate slower, so the resonance peak leans to the <strong>left</strong>. If pushed past $|x| &gt; \sqrt{-k/\beta}$, it can escape completely.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="academic-card h-100">
+                <h4 class="h5 fw-bold text-primary">Double-Well Spring ($k &lt; 0, \beta &gt; 0$)</h4>
+                <p class="small mb-0">
+                  The middle ($x = 0$) is an unstable peak, and two stable valleys sit at $x_{\pm} = \pm\sqrt{-k/\beta}$. Strong pushing makes the mass jump unpredictably between both valleys.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="theory-block mb-0">
+          <h3 class="theory-subheading">8. Regular vs. Chaotic Motion</h3>
+          <p class="mb-0">
+            Depending on the force $F$, frequency $\omega$, and friction $c$, the oscillator either settles into <strong>steady repeating motion</strong> (a clean closed loop in the phase graph) or enters <strong>chaotic motion</strong>. In chaos, the mass never repeats the same path twice, even tiny changes in starting position lead to totally different paths, and the phase graph draws a complex layered pattern called a <strong>strange attractor</strong>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== 3. PRETEST SECTION ==================== -->
+      <section id="section-pretest" class="lab-section">
+        <h2 class="section-heading"><i class="bi bi-ui-checks me-2"></i>Pretest</h2>
+        <p class="text-muted mb-4">
+          Try these 10 quick questions before running the simulation to check what you already know about springs, vibrations, and the Duffing equation.
+        </p>
+        <div id="pretestScoreBanner" class="quiz-score-banner d-none"></div>
+        <div id="pretestContainer"></div>
+      </section>
+
+      <!-- ==================== 4. PROCEDURE SECTION ==================== -->
+      <section id="section-procedure" class="lab-section">
+        <h2 class="section-heading"><i class="bi bi-list-ol me-2"></i>Procedure</h2>
+        <p class="text-muted mb-4">
+          Follow these simple steps to set up, run, and understand the Duffing oscillator simulation.
+        </p>
+
+        <div class="procedure-steps">
+          <div class="proc-step">
+            <span class="proc-num">1</span>
+            <div>
+              <h5>Open the Simulation</h5>
+              <p class="mb-0">Click <strong>Simulation</strong> in the left menu (or <em>Launch Simulation</em> at the top) to see the controls, 3D model, and graphs.</p>
+            </div>
+          </div>
+          <div class="proc-step">
+            <span class="proc-num">2</span>
+            <div>
+              <h5>Set the Mass ($m$)</h5>
+              <p class="mb-0">Move the <strong>Mass ($m$)</strong> slider or type a number (in $\text{kg}$) to choose how heavy the moving block is.</p>
+            </div>
+          </div>
+          <div class="proc-step">
+            <span class="proc-num">3</span>
+            <div>
+              <h5>Set Friction / Damping ($c$)</h5>
+              <p class="mb-0">Adjust <strong>Damping ($c$)</strong> ($\text{N}\cdot\text{s/m}$) to control how fast friction slows down the motion. Keep $c \approx 0.2$ to see clear swings.</p>
+            </div>
+          </div>
+          <div class="proc-step">
+            <span class="proc-num">4</span>
+            <div>
+              <h5>Choose Linear Stiffness ($k$)</h5>
+              <p class="mb-0">Set <strong>Linear Stiffness ($k$)</strong> ($\text{N/m}$). Use positive $k$ for one normal valley, or negative $k$ (with $\beta &gt; 0$) for two valleys (double-well).</p>
+            </div>
+          </div>
+          <div class="proc-step">
+            <span class="proc-num">5</span>
+            <div>
+              <h5>Adjust Non-Linear Stiffness ($\beta$)</h5>
+              <p class="mb-0">Set <strong>Non-Linear Stiffness ($\beta$)</strong> ($\text{N/m}^3$): pick $\beta = 0$ for a normal linear spring, $\beta &gt; 0$ for a stiffer (hardening) spring, or $\beta &lt; 0$ for a softer (softening) spring.</p>
+            </div>
+          </div>
+          <div class="proc-step">
+            <span class="proc-num">6</span>
+            <div>
+              <h5>Set the Pushing Force ($F$)</h5>
+              <p class="mb-0">Choose the <strong>External Force ($F$)</strong> (in $\text{N}$). Set $F = 0$ to watch the motion slow down on its own, or $F &gt; 0$ to keep pushing it.</p>
+            </div>
+          </div>
+          <div class="proc-step">
+            <span class="proc-num">7</span>
+            <div>
+              <h5>Set Pushing Speed ($\omega$) &amp; Start Values</h5>
+              <p class="mb-0">Set the <strong>Driving Frequency ($\omega$)</strong> ($\text{rad/s}$), starting position $x_0$, starting speed $v_0$, and total time.</p>
+            </div>
+          </div>
+          <div class="proc-step">
+            <span class="proc-num">8</span>
+            <div>
+              <h5>Start the Simulation</h5>
+              <p class="mb-0">Click <strong>Start Simulation</strong> to run the RK4 solver in real time. You can use <strong>Pause</strong>, <strong>Resume</strong>, and <strong>Reset</strong> anytime.</p>
+            </div>
+          </div>
+          <div class="proc-step">
+            <span class="proc-num">9</span>
+            <div>
+              <h5>Watch the 3D Spring &amp; Live Numbers</h5>
+              <p class="mb-0">Watch the 3D block move back and forth along with live numbers for position, speed, acceleration, time, and motion type.</p>
+            </div>
+          </div>
+          <div class="proc-step">
+            <span class="proc-num">10</span>
+            <div>
+              <h5>Study the 5 Graphs</h5>
+              <p class="mb-0">Check all five graphs—Position, Velocity, Phase Portrait, Potential Energy, and Frequency Response—to compare linear, hardening, softening, and chaotic motion.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="academic-card mt-4">
+          <h3 class="card-heading">Recommended Test Cases to Try</h3>
+          <div class="table-responsive">
+            <table class="table table-sm table-bordered academic-table mb-0">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>$m$</th>
+                  <th>$c$</th>
+                  <th>$k$</th>
+                  <th>$\beta$</th>
+                  <th>$F$</th>
+                  <th>$\omega$</th>
+                  <th>What You Will See</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Linear Harmonic</td>
+                  <td>1.0</td>
+                  <td>0.2</td>
+                  <td>1.0</td>
+                  <td>0.0</td>
+                  <td>0.5</td>
+                  <td>1.0</td>
+                  <td>Smooth wave, clean oval loop</td>
+                </tr>
+                <tr>
+                  <td>Hardening Spring</td>
+                  <td>1.0</td>
+                  <td>0.15</td>
+                  <td>1.0</td>
+                  <td>2.0</td>
+                  <td>2.5</td>
+                  <td>1.8</td>
+                  <td>Resonance peak bends right, sharper wave</td>
+                </tr>
+                <tr>
+                  <td>Softening Spring</td>
+                  <td>1.0</td>
+                  <td>0.25</td>
+                  <td>2.0</td>
+                  <td>-0.5</td>
+                  <td>0.45</td>
+                  <td>1.1</td>
+                  <td>Resonance peak bends left, flatter peaks</td>
+                </tr>
+                <tr>
+                  <td>Double-Well Chaos</td>
+                  <td>1.0</td>
+                  <td>0.30</td>
+                  <td>-1.0</td>
+                  <td>1.0</td>
+                  <td>0.5</td>
+                  <td>1.2</td>
+                  <td>Random-looking jumps between two valleys</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. SIMULATION SECTION ==================== -->
+      <section id="section-simulation" class="lab-section">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <h2 class="section-heading mb-0"><i class="bi bi-cpu me-2"></i>Interactive Simulation</h2>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="small fw-semibold text-secondary">Presets:</span>
+            <button type="button" class="btn btn-sm btn-preset" data-preset="linear">Linear</button>
+            <button type="button" class="btn btn-sm btn-preset active" data-preset="hardening">Hardening</button>
+            <button type="button" class="btn btn-sm btn-preset" data-preset="softening">Softening</button>
+            <button type="button" class="btn btn-sm btn-preset" data-preset="doublewell">Double-Well Periodic</button>
+            <button type="button" class="btn btn-sm btn-preset" data-preset="chaotic">Chaotic</button>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Left Column: Controls -->
+          <div class="col-xl-4 col-lg-5">
+            <div class="sim-panel h-100">
+              <div class="sim-panel-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-sliders me-2"></i>Simulation Parameters</span>
+                <span class="badge bg-light text-dark border">RK4 Solver</span>
+              </div>
+              <div class="sim-panel-body">
+                <div class="param-grid">
+                  <!-- Mass m -->
+                  <div class="param-item">
+                    <div class="param-label-row">
+                      <label for="inputMass">Mass ($m$)</label>
+                      <div class="param-num-wrap">
+                        <input type="number" id="numMass" class="form-control form-control-sm param-num" min="0.2" max="10" step="0.1" value="1.0" />
+                        <span class="unit-tag">kg</span>
+                      </div>
+                    </div>
+                    <input type="range" id="inputMass" class="form-range" min="0.2" max="10" step="0.1" value="1.0" />
+                  </div>
+
+                  <!-- Damping c -->
+                  <div class="param-item">
+                    <div class="param-label-row">
+                      <label for="inputDamping">Damping Coefficient ($c$)</label>
+                      <div class="param-num-wrap">
+                        <input type="number" id="numDamping" class="form-control form-control-sm param-num" min="0" max="3" step="0.02" value="0.15" />
+                        <span class="unit-tag">N·s/m</span>
+                      </div>
+                    </div>
+                    <input type="range" id="inputDamping" class="form-range" min="0" max="3" step="0.02" value="0.15" />
+                  </div>
+
+                  <!-- Linear Stiffness k -->
+                  <div class="param-item">
+                    <div class="param-label-row">
+                      <label for="inputStiffness">Linear Stiffness ($k$)</label>
+                      <div class="param-num-wrap">
+                        <input type="number" id="numStiffness" class="form-control form-control-sm param-num" min="-5" max="10" step="0.1" value="1.0" />
+                        <span class="unit-tag">N/m</span>
+                      </div>
+                    </div>
+                    <input type="range" id="inputStiffness" class="form-range" min="-5" max="10" step="0.1" value="1.0" />
+                  </div>
+
+                  <!-- Non-Linear Stiffness beta -->
+                  <div class="param-item">
+                    <div class="param-label-row">
+                      <label for="inputBeta">Non-Linear Stiffness ($\beta$)</label>
+                      <div class="param-num-wrap">
+                        <input type="number" id="numBeta" class="form-control form-control-sm param-num" min="-3" max="5" step="0.05" value="2.0" />
+                        <span class="unit-tag">N/m³</span>
+                      </div>
+                    </div>
+                    <input type="range" id="inputBeta" class="form-range" min="-3" max="5" step="0.05" value="2.0" />
+                  </div>
+
+                  <!-- External Force Amplitude F -->
+                  <div class="param-item">
+                    <div class="param-label-row">
+                      <label for="inputForce">External Force Amplitude ($F$)</label>
+                      <div class="param-num-wrap">
+                        <input type="number" id="numForce" class="form-control form-control-sm param-num" min="0" max="10" step="0.05" value="2.5" />
+                        <span class="unit-tag">N</span>
+                      </div>
+                    </div>
+                    <input type="range" id="inputForce" class="form-range" min="0" max="10" step="0.05" value="2.5" />
+                  </div>
+
+                  <!-- Driving Frequency omega -->
+                  <div class="param-item">
+                    <div class="param-label-row">
+                      <label for="inputOmega">Driving Frequency ($\omega$)</label>
+                      <div class="param-num-wrap">
+                        <input type="number" id="numOmega" class="form-control form-control-sm param-num" min="0.1" max="6" step="0.05" value="1.8" />
+                        <span class="unit-tag">rad/s</span>
+                      </div>
+                    </div>
+                    <input type="range" id="inputOmega" class="form-range" min="0.1" max="6" step="0.05" value="1.8" />
+                  </div>
+
+                  <!-- Initial Displacement x0 -->
+                  <div class="param-item">
+                    <div class="param-label-row">
+                      <label for="inputX0">Initial Displacement ($x_0$)</label>
+                      <div class="param-num-wrap">
+                        <input type="number" id="numX0" class="form-control form-control-sm param-num" min="-3" max="3" step="0.05" value="0.5" />
+                        <span class="unit-tag">m</span>
+                      </div>
+                    </div>
+                    <input type="range" id="inputX0" class="form-range" min="-3" max="3" step="0.05" value="0.5" />
+                  </div>
+
+                  <!-- Initial Velocity v0 -->
+                  <div class="param-item">
+                    <div class="param-label-row">
+                      <label for="inputV0">Initial Velocity ($v_0$)</label>
+                      <div class="param-num-wrap">
+                        <input type="number" id="numV0" class="form-control form-control-sm param-num" min="-5" max="5" step="0.05" value="0.0" />
+                        <span class="unit-tag">m/s</span>
+                      </div>
+                    </div>
+                    <input type="range" id="inputV0" class="form-range" min="-5" max="5" step="0.05" value="0.0" />
+                  </div>
+
+                  <!-- Simulation Time Tmax -->
+                  <div class="param-item">
+                    <div class="param-label-row">
+                      <label for="inputSimTime">Simulation Time ($T_{\max}$)</label>
+                      <div class="param-num-wrap">
+                        <input type="number" id="numSimTime" class="form-control form-control-sm param-num" min="10" max="150" step="5" value="40" />
+                        <span class="unit-tag">s</span>
+                      </div>
+                    </div>
+                    <input type="range" id="inputSimTime" class="form-range" min="10" max="150" step="5" value="40" />
+                  </div>
+                </div>
+
+                <!-- Control Action Buttons -->
+                <div class="sim-controls-buttons mt-3 pt-3 border-top">
+                  <div class="row g-2">
+                    <div class="col-6">
+                      <button type="button" id="btnStart" class="btn btn-success w-100 btn-sim-action">
+                        <i class="bi bi-play-fill me-1"></i>Start Simulation
+                      </button>
+                    </div>
+                    <div class="col-6">
+                      <button type="button" id="btnPause" class="btn btn-warning w-100 btn-sim-action" disabled>
+                        <i class="bi bi-pause-fill me-1"></i>Pause Simulation
+                      </button>
+                    </div>
+                    <div class="col-6">
+                      <button type="button" id="btnResume" class="btn btn-primary w-100 btn-sim-action" disabled>
+                        <i class="bi bi-play-circle me-1"></i>Resume Simulation
+                      </button>
+                    </div>
+                    <div class="col-6">
+                      <button type="button" id="btnReset" class="btn btn-outline-danger w-100 btn-sim-action">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Simulation
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: 3D Visualization & Live Results -->
+          <div class="col-xl-8 col-lg-7 d-flex flex-column gap-4">
+            <!-- 3D Three.js Visualization Card -->
+            <div class="sim-panel">
+              <div class="sim-panel-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <span><i class="bi bi-box me-2"></i>3D Mechanical Oscillator Visualization (Three.js)</span>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="small text-muted d-none d-sm-inline">Drag to rotate &bull; Scroll to zoom</span>
+                  <button type="button" id="btnResetCamera" class="btn btn-xs btn-outline-secondary">
+                    <i class="bi bi-camera-video me-1"></i>Reset View
+                  </button>
+                </div>
+              </div>
+              <div class="three-wrapper">
+                <div id="threeContainer" class="three-canvas-container"></div>
+                <div class="three-legend">
+                  <span><i class="legend-dot" style="background:#1B4F72;"></i> Mass ($m$)</span>
+                  <span><i class="legend-dot" style="background:#D35400;"></i> Non-Linear Spring</span>
+                  <span><i class="legend-dot" style="background:#566573;"></i> Viscous Damper ($c$)</span>
+                  <span><i class="legend-dot" style="background:#27AE60;"></i> Equilibrium ($x=0$)</span>
+                  <span><i class="legend-dot" style="background:#E74C3C;"></i> External Force $F\cos(\omega t)$</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Simulation Results Readout -->
+            <div class="sim-panel">
+              <div class="sim-panel-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-speedometer2 me-2"></i>Simulation Results &amp; Live Telemetry</span>
+                <span id="statusBadge" class="status-pill status-ready">Ready</span>
+              </div>
+              <div class="sim-panel-body">
+                <div class="row g-3">
+                  <div class="col-6 col-md-4 col-xl">
+                    <div class="telemetry-card">
+                      <span class="telemetry-label">Displacement ($x$)</span>
+                      <span class="telemetry-value" id="resDisplacement">0.500 m</span>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-4 col-xl">
+                    <div class="telemetry-card">
+                      <span class="telemetry-label">Velocity ($v$)</span>
+                      <span class="telemetry-value" id="resVelocity">0.000 m/s</span>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-4 col-xl">
+                    <div class="telemetry-card">
+                      <span class="telemetry-label">Acceleration ($a$)</span>
+                      <span class="telemetry-value" id="resAcceleration">1.750 m/s²</span>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-6 col-xl">
+                    <div class="telemetry-card">
+                      <span class="telemetry-label">Simulation Time ($t$)</span>
+                      <span class="telemetry-value" id="resTime">0.00 s</span>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6 col-xl">
+                    <div class="telemetry-card">
+                      <span class="telemetry-label">Oscillation Status</span>
+                      <span class="telemetry-value telemetry-status-text" id="resStatus">Ready</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scientific Graphs Section (5 Charts) -->
+        <div class="row g-4 mt-1">
+          <!-- 1. Displacement vs Time -->
+          <div class="col-lg-6">
+            <div class="sim-panel h-100">
+              <div class="sim-panel-header">
+                <i class="bi bi-graph-up me-2"></i>1. Displacement vs. Time ($x(t)$ vs. $t$)
+              </div>
+              <div class="chart-body">
+                <canvas id="chartDisplacement"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Velocity vs Time -->
+          <div class="col-lg-6">
+            <div class="sim-panel h-100">
+              <div class="sim-panel-header">
+                <i class="bi bi-graph-up-arrow me-2"></i>2. Velocity vs. Time ($v(t)$ vs. $t$)
+              </div>
+              <div class="chart-body">
+                <canvas id="chartVelocity"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Phase Space Portrait -->
+          <div class="col-lg-6">
+            <div class="sim-panel h-100">
+              <div class="sim-panel-header">
+                <i class="bi bi-circle-half me-2"></i>3. Phase Space Portrait ($v$ vs. $x$)
+              </div>
+              <div class="chart-body">
+                <canvas id="chartPhase"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Potential Energy Graph -->
+          <div class="col-lg-6">
+            <div class="sim-panel h-100">
+              <div class="sim-panel-header">
+                <i class="bi bi-bezier2 me-2"></i>4. Potential Energy Well ($V(x) = \frac{1}{2}kx^2 + \frac{1}{4}\beta x^4$)
+              </div>
+              <div class="chart-body">
+                <canvas id="chartPotential"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Frequency Response Graph -->
+          <div class="col-12">
+            <div class="sim-panel">
+              <div class="sim-panel-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <span><i class="bi bi-soundwave me-2"></i>5. Frequency Response Curve (Steady-State Amplitude vs. Driving Frequency $\omega$)</span>
+                <span class="small text-muted">Orange marker indicates current driving frequency $\omega$</span>
+              </div>
+              <div class="chart-body chart-body-wide">
+                <canvas id="chartFrequency"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. POSTTEST SECTION ==================== -->
+      <section id="section-posttest" class="lab-section">
+        <h2 class="section-heading"><i class="bi bi-patch-check me-2"></i>Posttest</h2>
+        <p class="text-muted mb-4">
+          Test what you learned from the theory and simulation by answering these 10 simple questions.
+        </p>
+        <div id="posttestScoreBanner" class="quiz-score-banner d-none"></div>
+        <div id="posttestContainer"></div>
+      </section>
+
+      <!-- ==================== 7. REFERENCES SECTION ==================== -->
+      <section id="section-references" class="lab-section">
+        <h2 class="section-heading"><i class="bi bi-journal-bookmark me-2"></i>References</h2>
+        <p class="text-muted mb-4">
+          Books, research guides, and websites used to prepare this topic, with direct links to each source.
+        </p>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="academic-card h-100">
+              <h3 class="card-heading">Duffing Oscillator &amp; Non-Linear Dynamics</h3>
+              <ol class="ref-list mb-0">
+                <li>
+                  <strong>Strogatz, S. H.</strong> (2015). <em>Nonlinear Dynamics and Chaos: With Applications to Physics, Biology, Chemistry, and Engineering</em> (2nd ed.). Westview Press.
+                  <div class="ref-links">
+                    <a href="https://doi.org/10.1201/9780429492563" target="_blank" rel="noopener noreferrer" class="ref-source-link">
+                      <i class="bi bi-link-45deg"></i> DOI: 10.1201/9780429492563 <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                    <a href="https://www.routledge.com/Nonlinear-Dynamics-and-Chaos-With-Applications-to-Physics-Biology-Chemistry-and-Engineering/Strogatz/p/book/9780367026509" target="_blank" rel="noopener noreferrer" class="ref-source-link">
+                      <i class="bi bi-book"></i> Routledge / CRC Press <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                  </div>
+                </li>
+                <li>
+                  <strong>Kovacic, I., &amp; Brennan, M. J. (Eds.).</strong> (2011). <em>The Duffing Equation: Nonlinear Oscillators and Their Behaviour</em>. John Wiley &amp; Sons.
+                  <div class="ref-links">
+                    <a href="https://doi.org/10.1002/9780470977859" target="_blank" rel="noopener noreferrer" class="ref-source-link">
+                      <i class="bi bi-link-45deg"></i> DOI: 10.1002/9780470977859 <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                    <a href="https://onlinelibrary.wiley.com/doi/book/10.1002/9780470977859" target="_blank" rel="noopener noreferrer" class="ref-source-link">
+                      <i class="bi bi-book"></i> Wiley Online Library <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                  </div>
+                </li>
+                <li>
+                  <strong>Nayfeh, A. H., &amp; Mook, D. T.</strong> (1995). <em>Nonlinear Oscillations</em>. Wiley Classics Library.
+                  <div class="ref-links">
+                    <a href="https://doi.org/10.1002/9783527617586" target="_blank" rel="noopener noreferrer" class="ref-source-link">
+                      <i class="bi bi-link-45deg"></i> DOI: 10.1002/9783527617586 <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="academic-card h-100">
+              <h3 class="card-heading">Differential Equations &amp; Chaos Theory</h3>
+              <ol class="ref-list mb-0">
+                <li>
+                  <strong>Jordan, D. W., &amp; Smith, P.</strong> (2007). <em>Nonlinear Ordinary Differential Equations: An Introduction for Scientists and Engineers</em> (4th ed.). Oxford University Press.
+                  <div class="ref-links">
+                    <a href="https://doi.org/10.1093/oso/9780199208241.001.0001" target="_blank" rel="noopener noreferrer" class="ref-source-link">
+                      <i class="bi bi-link-45deg"></i> DOI: 10.1093/oso/9780199208241.001.0001 <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                  </div>
+                </li>
+                <li>
+                  <strong>Guckenheimer, J., &amp; Holmes, P.</strong> (1983). <em>Nonlinear Oscillations, Dynamical Systems, and Bifurcations of Vector Fields</em>. Springer-Verlag.
+                  <div class="ref-links">
+                    <a href="https://doi.org/10.1007/978-1-4612-1140-2" target="_blank" rel="noopener noreferrer" class="ref-source-link">
+                      <i class="bi bi-link-45deg"></i> DOI: 10.1007/978-1-4612-1140-2 (SpringerLink) <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                  </div>
+                </li>
+                <li>
+                  <strong>Thompson, J. M. T., &amp; Stewart, H. B.</strong> (2002). <em>Nonlinear Dynamics and Chaos</em> (2nd ed.). John Wiley &amp; Sons.
+                  <div class="ref-links">
+                    <a href="https://www.wiley.com/en-us/Nonlinear+Dynamics+and+Chaos%2C+2nd+Edition-p-9780471876847" target="_blank" rel="noopener noreferrer" class="ref-source-link">
+                      <i class="bi bi-book"></i> Wiley Product Page <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                    <a href="https://books.google.com/books?id=OiT9yfEou6MC" target="_blank" rel="noopener noreferrer" class="ref-source-link">
+                      <i class="bi bi-link-45deg"></i> Google Books <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="academic-card h-100">
+              <h3 class="card-heading">Numerical Methods &amp; Scientific Computing</h3>
+              <ol class="ref-list mb-0">
+                <li>
+                  <strong>Press, W. H., Teukolsky, S. A., Vetterling, W. T., &amp; Flannery, B. P.</strong> (2007). <em>Numerical Recipes: The Art of Scientific Computing</em> (3rd ed.). Cambridge University Press. (Chapter 17: Integration of Ordinary Differential Equations).
+                  <div class="ref-links">
+                    <a href="https://numerical.recipes/" target="_blank" rel="noopener noreferrer" class="ref-source-link">
+                      <i class="bi bi-globe2"></i> numerical.recipes <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                    <a href="https://www.cambridge.org/9780521880688" target="_blank" rel="noopener noreferrer" class="ref-source-link">
+                      <i class="bi bi-book"></i> Cambridge University Press <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                  </div>
+                </li>
+                <li>
+                  <strong>Butcher, J. C.</strong> (2016). <em>Numerical Methods for Ordinary Differential Equations</em> (3rd ed.). John Wiley &amp; Sons.
+                  <div class="ref-links">
+                    <a href="https://doi.org/10.1002/9781119121534" target="_blank" rel="noopener noreferrer" class="ref-source-link">
+                      <i class="bi bi-link-45deg"></i> DOI: 10.1002/9781119121534 <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                    <a href="https://onlinelibrary.wiley.com/doi/book/10.1002/9781119121534" target="_blank" rel="noopener noreferrer" class="ref-source-link">
+                      <i class="bi bi-book"></i> Wiley Online Library <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                  </div>
+                </li>
+                <li>
+                  <strong>Chapra, S. C., &amp; Canale, R. P.</strong> (2020). <em>Numerical Methods for Engineers</em> (8th ed.). McGraw-Hill Education.
+                  <div class="ref-links">
+                    <a href="https://www.mheducation.com" target="_blank" rel="noopener noreferrer" class="ref-source-link">
+                      <i class="bi bi-book"></i> McGraw-Hill Education (ISBN: 978-1260232073) <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="academic-card h-100">
+              <h3 class="card-heading">Online Academic Resources</h3>
+              <ul class="ref-list mb-0">
+                <li>
+                  <strong>Scholarpedia:</strong> <a href="http://www.scholarpedia.org/article/Duffing_oscillator" target="_blank" rel="noopener noreferrer">Duffing Oscillator (Peer-Reviewed Encyclopedia) <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+                </li>
+                <li>
+                  <strong>Wikipedia:</strong> <a href="https://en.wikipedia.org/wiki/Duffing_equation" target="_blank" rel="noopener noreferrer">Duffing Equation — Formulation &amp; Dynamics <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+                </li>
+                <li>
+                  <strong>MIT OpenCourseWare:</strong> <a href="https://ocw.mit.edu/courses/18-385j-nonlinear-dynamics-and-chaos-fall-2014/" target="_blank" rel="noopener noreferrer">18.385J Nonlinear Dynamics and Chaos Lectures <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+                </li>
+                <li>
+                  <strong>Virtual Labs Initiative:</strong> <a href="https://www.vlab.co.in" target="_blank" rel="noopener noreferrer">Ministry of Education Virtual Labs Portal <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 8. FEEDBACK SECTION ==================== -->
+      <section id="section-feedback" class="lab-section">
+        <h2 class="section-heading"><i class="bi bi-chat-square-text me-2"></i>Feedback</h2>
+        <p class="text-muted mb-4">
+          Share your feedback so we can make this Virtual Lab easier to use and even better.
+        </p>
+
+        <div class="row">
+          <div class="col-lg-8">
+            <div class="academic-card">
+              <form id="feedbackForm" novalidate>
+                <div class="mb-3">
+                  <label for="studentName" class="form-label fw-semibold">Student Name <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="studentName" placeholder="Enter your full name" required />
+                  <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="studentEmail" class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+                  <input type="email" class="form-control" id="studentEmail" placeholder="name@university.edu" required />
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="experimentRating" class="form-label fw-semibold">Experiment Rating <span class="text-danger">*</span></label>
+                  <select class="form-select" id="experimentRating" required>
+                    <option value="">-- Select Rating --</option>
+                    <option value="5">5 - Excellent (Very Clear &amp; Informative)</option>
+                    <option value="4">4 - Good (Useful Simulation &amp; Theory)</option>
+                    <option value="3">3 - Average (Satisfactory)</option>
+                    <option value="2">2 - Below Average (Needs Improvement)</option>
+                    <option value="1">1 - Poor</option>
+                  </select>
+                  <div class="invalid-feedback">Please select an experiment rating.</div>
+                </div>
+
+                <div class="mb-4">
+                  <label for="feedbackMessage" class="form-label fw-semibold">Feedback Message <span class="text-danger">*</span></label>
+                  <textarea class="form-control" id="feedbackMessage" rows="4" placeholder="Share your observations, suggestions, or any issues encountered..." required></textarea>
+                  <div class="invalid-feedback">Please enter your feedback message.</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary-lab">
+                  <i class="bi bi-send me-1"></i> Submit Feedback
+                </button>
+              </form>
+
+              <div id="feedbackConfirmation" class="alert alert-success mt-4 d-none" role="alert">
+                <h5 class="alert-heading fw-bold mb-1"><i class="bi bi-check-circle-fill me-2"></i>Thank You for Your Feedback!</h5>
+                <p id="feedbackSummaryText" class="mb-2"></p>
+                <button type="button" id="btnNewFeedback" class="btn btn-sm btn-outline-success">Submit Another Response</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="vlabs-footer">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <span>Virtual Labs &bull; Physical Sciences &bull; Simulation of Non-Linear Duffing Oscillator</span>
+          <span>Educational Physics &amp; Scientific Computing Laboratory</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- Three.js & OrbitControls (UMD global scripts for file:// & http:// compatibility) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <!-- Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>
